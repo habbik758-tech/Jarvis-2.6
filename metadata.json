@@ -1,0 +1,12 @@
+{
+  "name": "Remix Remix J.A.R.V.I.S 2.0",
+  "description": "An advanced, multilingual Android AI assistant featuring voice interaction, device automation, and persistent memory for a personalized experience.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --stonic-canvas: #faf8f5;
+    --stonic-surface: #ffffff;
+    --stonic-surface-2: #f3efe8;
+    --stonic-border: #e6dfd5;
+    --stonic-ink: #18181b;
+    --stonic-muted: #52525b;
+    --stonic-accent: #c85a32;
+    --stonic-accent-hover: #b24b26;
+    --stonic-emerald: #10b981;
+  }
+
+  .dark {
+    --stonic-canvas: #09090b;
+    --stonic-surface: #111114;
+    --stonic-surface-2: #18181c;
+    --stonic-border: #27272a;
+    --stonic-ink: #f4f4f5;
+    --stonic-muted: #a1a1aa;
+    --stonic-accent: #e07148;
+    --stonic-accent-hover: #ea825b;
+    --stonic-emerald: #34d399;
+  }
+}
+
+html {
+  background-color: var(--stonic-canvas);
+  color: var(--stonic-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--stonic-canvas);
+  color: var(--stonic-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single cohesive surface system matching Stonic Alabaster / Obsidian contrast */
+.stonic-surface {
+  background-color: var(--stonic-surface);
+  border: 1px solid var(--stonic-border);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -12px rgba(24, 24, 27, 0.08);
+}
+
+.dark .stonic-surface {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+}
+
+.stonic-surface-subtle {
+  background-color: var(--stonic-surface-2);
+  border: 1px solid var(--stonic-border);
+}
+
+/* Clean custom scrollbars only where appropriate without hiding usability */
+.stonic-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.stonic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stonic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 9999px;
+}
+
+@keyframes listening-wave {
+  0%, 100% { height: 8px; }
+  50% { height: 28px; }
+}
+
+.animate-wave-bar {
+  animation: listening-wave 1.05s ease-in-out infinite;
+}
